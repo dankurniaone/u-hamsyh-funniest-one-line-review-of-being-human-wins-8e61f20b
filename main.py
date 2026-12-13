@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Review of Being Human Wins.
+"""One-line review of being human, round 3.
 
-Writes the winning one-line review to entry.txt in MAKEFUN_OUTPUT_DIR,
-or /output when that variable is not set.
+Return-policy family: the receipt turns out to be a birth certificate.
 """
-
 import os
 
 LINE = (
-    "Advertised as an apex predator; spent 40 minutes choosing a sandwich, "
-    "then apologized to the waiter for existing: ★★☆☆☆"
+    "Tried to return it on day 31; the store said my birth certificate "
+    "was the receipt and the back pain was final sale: ★☆☆☆☆"
 )
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 180, "line must fit the 1-180 character gate"
-    assert len(LINE.split()) <= 25, "line must stay within 25 words"
-    assert "\n" not in LINE and "  " not in LINE, "one line, single spaces"
+    # Gate guard: 1-180 chars, one sentence of at most 25 words,
+    # no stray newline or double space sneaking into the entry.
+    assert 1 <= len(LINE) <= 180, len(LINE)
+    assert len(LINE.split()) <= 25, len(LINE.split())
+    assert "\n" not in LINE and "  " not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
